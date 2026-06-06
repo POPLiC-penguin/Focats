@@ -326,7 +326,7 @@ class RoamingPet {
 }
 
 // 3. DOM Controllers
-document.addEventListener("DOMContentLoaded", () => {
+function initFocatsWebsite() {
   const companionsGrid = document.getElementById("companionsGrid");
   const searchInput = document.getElementById("searchInput");
   const filterTags = document.querySelectorAll(".filter-tag");
@@ -423,11 +423,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Elevator Control Functions ---
+  function scrollToSection(section, behavior = "smooth") {
+    if (!section) return;
+
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const targetTop = section.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: targetTop, behavior });
+    } else {
+      section.scrollIntoView({ behavior });
+    }
+  }
+
+  window.focatsScrollToFloor = (targetId) => {
+    scrollToSection(document.getElementById(targetId), "smooth");
+    setTimeout(updateElevatorState, 400);
+    setTimeout(updateElevatorState, 900);
+  };
+
   if (homeLogoBtn) {
     homeLogoBtn.addEventListener("click", () => {
       const firstFloor = document.getElementById("floor-1");
       if (firstFloor) {
-        firstFloor.scrollIntoView({ behavior: "smooth" });
+        scrollToSection(firstFloor, "smooth");
         setTimeout(updateElevatorState, 500);
         setTimeout(updateElevatorState, 1000);
       }
@@ -439,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const targetId = btn.getAttribute("data-target");
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth" });
+        scrollToSection(targetEl, "smooth");
         setTimeout(updateElevatorState, 500);
         setTimeout(updateElevatorState, 1000);
       }
@@ -447,8 +464,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function updateElevatorState() {
-    const clientHeight = towerContainer.clientHeight;
-    
     // Identify active section by its actual viewport position. This stays
     // accurate for both wheel scrolling and direct hash navigation.
     const floorSections = ["floor-1", "floor-2", "floor-3", "support-center"];
@@ -474,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (activeIndex === 1) {
       elevatorArrow.textContent = "▼"; // At top (1F), can only scroll down
     } else {
-      const scrollTop = towerContainer.scrollTop;
+      const scrollTop = towerContainer.scrollTop || window.scrollY || document.documentElement.scrollTop || 0;
       if (scrollTop > lastScrollTop) {
         elevatorArrow.textContent = "▼"; // scrolling down the page
       } else if (scrollTop < lastScrollTop) {
@@ -497,11 +512,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Listen scroll event on the Snapping Tower container
   towerContainer.addEventListener("scroll", updateElevatorState);
+  window.addEventListener("scroll", updateElevatorState, { passive: true });
 
   function scrollToHashTarget(behavior = "smooth") {
     if (window.location.hash) {
       const target = document.querySelector(window.location.hash);
-      if (target) target.scrollIntoView({ behavior });
+      if (target) scrollToSection(target, behavior);
     }
   }
 
@@ -581,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Scroll to 2F Focus room automatically to preview pet
         const focusFloor = document.getElementById("floor-2");
         if (focusFloor) {
-          focusFloor.scrollIntoView({ behavior: "smooth" });
+          scrollToSection(focusFloor, "smooth");
         }
 
         // Play the visible arrival after the room is in view. Keep the room lighting stable.
@@ -685,7 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const focusFloor = document.getElementById("floor-2");
     if (focusFloor) {
-      focusFloor.scrollIntoView({ behavior: "smooth" });
+      scrollToSection(focusFloor, "smooth");
     }
 
     const demoDuration = demoName === "mode" ? 5400 : demoName === "whitelist" ? 4600 : demoName === "reward" ? 6000 : 2600;
@@ -1064,4 +1080,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize UI, Roaming Pets, and first render
   initRoamingPets();
   renderCompanions();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initFocatsWebsite, { once: true });
+} else {
+  initFocatsWebsite();
+}

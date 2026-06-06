@@ -17,7 +17,7 @@
   <meta property="og:image" content="website/assets/screenshots/lobby_full.png">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=20260606-app-icon-fullbleed">
+  <link rel="stylesheet" href="style.css?v=20260606-mobile-floor-scroll-3">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/app-icon.png">
@@ -95,7 +95,7 @@
           <button class="btn btn-glass-secondary beta-trigger">加入 Beta 測試</button>
         </div>
         
-        <div class="scroll-prompt" onclick="document.getElementById('floor-2').scrollIntoView({behavior:'smooth'})">
+        <div class="scroll-prompt" onclick="window.focatsScrollToFloor ? window.focatsScrollToFloor('floor-2') : document.getElementById('floor-2').scrollIntoView({behavior:'smooth'})">
           <span class="scroll-prompt-kicker">Next stop</span>
           <span class="scroll-prompt-main">搭乘電梯瞧瞧</span>
           <span class="scroll-arrow">▼</span>
@@ -401,6 +401,6 @@
   <div class="custom-cursor" id="customCursor"></div>
 
   <!-- Scripts -->
-  <script src="app.js?v=20260606-app-icon-fullbleed"></script>
+  <script src="app.js?v=20260606-mobile-floor-scroll-3"></script>
 </body>
 </html>

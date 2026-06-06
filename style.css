@@ -350,6 +350,8 @@ header {
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 /* Floor Sections */
@@ -3364,25 +3366,44 @@ footer {
 
 /* 14. Responsive Layouts */
 @media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.elevator-layout {
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+
   .focus-floor-section, 
   .focus-floor-content {
     grid-template-columns: 1fr;
     gap: 2rem;
-    overflow-y: auto;
+    overflow: visible;
     padding-top: 80px;
     align-items: flex-start;
   }
   
   .floor-section {
     height: auto;
-    min-height: 100vh;
-    scroll-snap-align: none;
+    min-height: 100svh;
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
     padding: 6rem 1.5rem 2rem 1.5rem;
+    overflow: visible;
   }
   
   .tower-container {
     height: auto;
-    overflow-y: auto;
+    overflow: visible;
     scroll-snap-type: none;
   }
   
