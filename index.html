@@ -17,10 +17,10 @@
   <meta property="og:image" content="website/assets/screenshots/lobby_full.png">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=20260606-legal-cta-2">
+  <link rel="stylesheet" href="style.css?v=20260606-app-icon-fullbleed">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/avatars/orange_tabby.png">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
 </head>
 <body class="elevator-layout">
 
@@ -97,8 +97,8 @@
         
         <div class="scroll-prompt" onclick="document.getElementById('floor-2').scrollIntoView({behavior:'smooth'})">
           <span class="scroll-prompt-kicker">Next stop</span>
-          <span class="scroll-prompt-main">搭乘電梯往上瞧瞧</span>
-          <span class="scroll-arrow">▲</span>
+          <span class="scroll-prompt-main">搭乘電梯瞧瞧</span>
+          <span class="scroll-arrow">▼</span>
         </div>
       </div>
     </section>
@@ -161,6 +161,7 @@
                     </div>
                     <div class="focus-shadow pet-shadow"></div>
                     <div class="focus-cat-seat-mask" aria-hidden="true"></div>
+                    <div class="pet-name-badge" id="petNameBadge">經典橘喵</div>
                     <img src="assets/avatars/orange_tabby.png" class="pet-overlay" id="petOverlay" alt="經典橘喵">
                   </div>
                   <div class="focus-room-baseboard"></div>
@@ -301,15 +302,16 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" id="searchInput" placeholder="搜尋名稱或特技...">
+              <input type="text" id="searchInput" placeholder="搜尋小夥伴名稱...">
             </div>
             
             <div class="filter-tags-premium">
               <button class="filter-tag active" data-filter="all">全部</button>
               <button class="filter-tag" data-filter="cat">貓咪 🐱</button>
-              <button class="filter-tag" data-filter="dog-wild">其他 🦊</button>
-              <button class="filter-tag" data-filter="productivity">專注強化 📈</button>
-              <button class="filter-tag" data-filter="comfort">容錯輔助 🛡️</button>
+              <button class="filter-tag" data-filter="home">家寵 🐶</button>
+              <button class="filter-tag" data-filter="forest">森林 🦊</button>
+              <button class="filter-tag" data-filter="savanna">草原 🦁</button>
+              <button class="filter-tag" data-filter="cold">寒地 🐧</button>
             </div>
           </div>
 
@@ -399,6 +401,6 @@
   <div class="custom-cursor" id="customCursor"></div>
 
   <!-- Scripts -->
-  <script src="app.js?v=20260606-legal-cta-2"></script>
+  <script src="app.js?v=20260606-app-icon-fullbleed"></script>
 </body>
 </html>

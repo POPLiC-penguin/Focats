@@ -261,7 +261,7 @@ header {
 .floating-download-cta {
   position: fixed;
   right: 1.9rem;
-  bottom: 1.9rem;
+  bottom: 6.35rem;
   z-index: 120;
   display: flex;
   align-items: center;
@@ -305,15 +305,17 @@ header {
   border-radius: 18px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.64);
-  box-shadow: 0 12px 24px rgba(44, 37, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  background: transparent;
+  box-shadow: 0 12px 24px rgba(44, 37, 32, 0.14);
   overflow: hidden;
 }
 
 .floating-download-icon img {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
 }
 
 .floating-download-copy {
@@ -560,6 +562,10 @@ header {
   pointer-events: none;
 }
 
+.companions-floor-tiles ~ .roaming-pet {
+  z-index: 4;
+}
+
 .roaming-pet img {
   width: 100%;
   height: 100%;
@@ -575,6 +581,10 @@ header {
 
 .roaming-pet.sleeping img {
   animation: pet-sleeping-pulse 4s ease-in-out infinite;
+}
+
+.roaming-pet.bumping img {
+  animation: pet-bump 0.48s ease;
 }
 
 /* 9. Floor Content Overlay */
@@ -620,30 +630,32 @@ header {
 }
 
 .app-icon-wrapper {
-  width: 90px;
-  height: 90px;
-  background: rgba(255, 255, 255, 0.7);
+  width: 96px;
+  height: 96px;
+  background: transparent;
   border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem auto;
-  box-shadow: 0 14px 34px rgba(139, 115, 85, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(139, 115, 85, 0.16);
 }
 
 .app-icon-wrapper img {
-  width: 76px;
-  height: 76px;
-  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .app-icon-wrapper img.hero-app-icon {
-  width: 78px;
-  height: 78px;
-  border-radius: 20px;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
   image-rendering: auto;
-  box-shadow: 0 8px 18px rgba(44, 37, 32, 0.13);
+  box-shadow: none;
 }
 
 .app-title {
@@ -2826,10 +2838,37 @@ footer {
   animation: pet-breath 3.5s ease-in-out infinite;
 }
 
+.pet-name-badge {
+  position: absolute;
+  left: 16.666%;
+  top: 61%;
+  max-width: 96px;
+  padding: 0.18rem 0.46rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  background: rgba(34, 28, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+  z-index: 15;
+  pointer-events: none;
+  transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              top 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .simulator-room.resting .pet-overlay {
   left: 16.666%;
   top: 73%;
   width: 20%;
+}
+
+.simulator-room.resting .pet-name-badge {
+  left: 16.666%;
+  top: 61.5%;
 }
 
 .simulator-room.focusing .pet-overlay {
@@ -2837,6 +2876,11 @@ footer {
   top: 38.5%;
   width: 21.6%;
   z-index: 12;
+}
+
+.simulator-room.focusing .pet-name-badge {
+  left: 41.666%;
+  top: 25.5%;
 }
 
 .simulator-room.focusing .pet-shadow {
@@ -2850,6 +2894,28 @@ footer {
 
 .simulator-room.focusing .desk-book {
   animation: book-focus-glow 1.7s ease-in-out infinite alternate;
+}
+
+.simulator-room.pet-summoning .pet-overlay {
+  animation: pet-arrive 1.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.simulator-room.pet-summoning .pet-name-badge {
+  animation: pet-name-pop 1.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.simulator-room.pet-summoning .pet-shadow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  height: 96%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 202, 100, 0.42) 0%, rgba(255, 142, 37, 0.2) 46%, rgba(255, 142, 37, 0) 72%);
+  transform: translate(-50%, -50%) scale(0.18);
+  pointer-events: none;
+  animation: pet-arrival-ring 1.05s ease-out both;
 }
 
 .focus-tutorial-desk {
@@ -2935,6 +3001,66 @@ footer {
   0% { filter: brightness(1); }
   50% { filter: brightness(1.35) saturate(1.2); }
   100% { filter: brightness(1); }
+}
+
+@keyframes pet-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -112%) scale(0.46) rotate(-8deg);
+    filter: drop-shadow(0 20px 8px rgba(0, 0, 0, 0.1)) brightness(1.22);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -42%) scale(1.24, 0.82) rotate(4deg);
+    filter: drop-shadow(0 10px 4px rgba(0, 0, 0, 0.18)) brightness(1.14);
+  }
+  56% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(0.88, 1.16) rotate(-2deg);
+    filter: drop-shadow(0 12px 5px rgba(0, 0, 0, 0.14)) brightness(1.08);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(1.07, 0.95) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: none;
+  }
+}
+
+@keyframes pet-name-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4%) scale(0.56);
+  }
+  45% {
+    opacity: 0;
+    transform: translate(-50%, -8%) scale(0.72);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -72%) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes pet-arrival-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
 }
 
 @keyframes zzz-float {
@@ -3293,7 +3419,7 @@ footer {
   .floating-download-cta {
     left: auto;
     right: 1rem;
-    bottom: 1rem;
+    bottom: 5.8rem;
     width: min(calc(100vw - 2rem), 390px);
     min-width: 0;
     padding: 0.82rem 0.95rem;
@@ -3307,9 +3433,9 @@ footer {
   }
 
   .floating-download-icon img {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
   }
 
   .filter-bar-layout {
@@ -3385,7 +3511,7 @@ footer {
 
 /* Roaming Pet Jumping Animation when laser/mouse is on the wall */
 .roaming-pet.jumping img {
-  animation: pet-jump 0.5s ease-in-out infinite alternate;
+  animation: pet-jump 1.2s ease-in-out infinite alternate;
 }
 
 @keyframes pet-jump {
@@ -3393,9 +3519,24 @@ footer {
     transform: translateY(0) scale(1, 1);
   }
   40% {
-    transform: translateY(0) scale(1.15, 0.85); /* Squash pre-jump */
+    transform: translateY(0) scale(1.05, 0.95);
   }
   100% {
-    transform: translateY(-28px) scale(0.85, 1.15); /* Stretch in mid-air */
+    transform: translateY(-12px) scale(0.95, 1.05);
+  }
+}
+
+@keyframes pet-bump {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    transform: translate(-3px, -2px) scale(1.04, 0.96);
+  }
+  70% {
+    transform: translate(2px, 1px) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
   }
 }

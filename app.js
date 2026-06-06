@@ -9,7 +9,7 @@ const companionsData = [
     name: "經典橘喵",
     emoji: "🐱",
     cost: "免費預設",
-    category: ["cat", "productivity"],
+    category: ["cat", "home"],
     skill: "被動工作收益累積時間縮短 15% (加速金幣獲取)。"
   },
   {
@@ -17,7 +17,7 @@ const companionsData = [
     name: "賓士酷喵",
     emoji: "🐈‍⬛",
     cost: "1,500 🪙",
-    category: ["cat", "comfort"],
+    category: ["cat", "home"],
     skill: "主動專注首次分心不扣心情，分心寬限 (Grace) 額外增加 60 秒。"
   },
   {
@@ -25,7 +25,7 @@ const companionsData = [
     name: "三花萌喵",
     emoji: "🌸",
     cost: "2,000 🪙",
-    category: ["cat", "productivity"],
+    category: ["cat", "home"],
     skill: "主動專注成功時，有 20% 機率獲得雙倍金幣報酬。"
   },
   {
@@ -33,7 +33,7 @@ const companionsData = [
     name: "溫馨柴柴",
     emoji: "🐶",
     cost: "2,500 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["home"],
     skill: "餵食食物時，獲得的心情值回復效果提高 50%。"
   },
   {
@@ -41,7 +41,7 @@ const companionsData = [
     name: "溫馨小白兔",
     emoji: "🐰",
     cost: "3,000 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["home", "forest"],
     skill: "被動 AFK 閒置判定時間延長至 300 秒，更不容易判定為斷線。"
   },
   {
@@ -49,7 +49,7 @@ const companionsData = [
     name: "頑皮小棕熊",
     emoji: "🐻",
     cost: "3,500 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["forest"],
     skill: "專注中途放棄或失敗時，小夥伴所扣除的心情值減半。"
   },
   {
@@ -57,7 +57,7 @@ const companionsData = [
     name: "呆萌小企鵝",
     emoji: "🐧",
     cost: "4,000 🪙",
-    category: ["dog-wild", "productivity"],
+    category: ["cold"],
     skill: "專注品質分數額外 +5，幫助解鎖更多進階專注成就。"
   },
   {
@@ -65,7 +65,7 @@ const companionsData = [
     name: "萌萌金絲鼠",
     emoji: "🐹",
     cost: "4,500 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["home"],
     skill: "商店購買所有商品（家具、壁紙、地板等）享 9 折優惠。"
   },
   {
@@ -73,7 +73,7 @@ const companionsData = [
     name: "俏皮小狐狸",
     emoji: "🦊",
     cost: "5,000 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["forest"],
     skill: "分心寬限倒數中，每一秒有 15% 機率不減少寬限時間。"
   },
   {
@@ -81,7 +81,7 @@ const companionsData = [
     name: "慵懶小浣熊",
     emoji: "🦝",
     cost: "5,500 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["forest"],
     skill: "倉庫家具回收/賣出價格，從原本 of 50% 提高至 70%。"
   },
   {
@@ -89,7 +89,7 @@ const companionsData = [
     name: "溫馨小獅子",
     emoji: "🦁",
     cost: "6,000 🪙",
-    category: ["dog-wild", "productivity"],
+    category: ["savanna"],
     skill: "主動專注基礎收益提升，每分鐘金幣從 2 個增加至 2.4 個。"
   },
   {
@@ -97,7 +97,7 @@ const companionsData = [
     name: "森林小斑比",
     emoji: "🦌",
     cost: "6,500 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["forest"],
     skill: "小夥伴離家後的召回專注時間，由 5 分鐘縮短為 3 分鐘。"
   },
   {
@@ -105,7 +105,7 @@ const companionsData = [
     name: "呆萌無尾熊",
     emoji: "🐨",
     cost: "7,000 🪙",
-    category: ["dog-wild", "comfort"],
+    category: ["forest"],
     skill: "放在後台的狀態下，每小時自動回復 1 點心情值。"
   },
   {
@@ -113,7 +113,7 @@ const companionsData = [
     name: "溫馨長頸鹿",
     emoji: "🦒",
     cost: "7,500 🪙",
-    category: ["dog-wild", "productivity"],
+    category: ["savanna"],
     skill: "進行 20 分鐘以上專注時，專注品質分數保證不低於 60。"
   },
   {
@@ -121,7 +121,7 @@ const companionsData = [
     name: "功夫大貓熊",
     emoji: "🐼",
     cost: "8,000 🪙",
-    category: ["dog-wild", "productivity"],
+    category: ["forest"],
     skill: "白名單每啟用一款 App，成功金幣 +5% (上限 +50%)。"
   },
   {
@@ -129,37 +129,87 @@ const companionsData = [
     name: "慢活小樹懶",
     emoji: "🦥",
     cost: "8,500 🪙",
-    category: ["dog-wild", "productivity"],
+    category: ["forest"],
     skill: "45 分鐘以上專注完成時，心情值直接加滿，且額外獲得 50 金幣。"
   }
 ];
 
 // 2. Roaming Pet AI Class
 class RoamingPet {
-  constructor(container, avatarId, petName) {
+  constructor(container, avatarId, petName, options = {}) {
     this.container = container;
     this.element = document.createElement("div");
     this.element.className = "roaming-pet idle";
     this.element.innerHTML = `<img src="assets/avatars/${avatarId}.png" alt="${petName}" />`;
     this.container.appendChild(this.element);
 
-    // Initial position kept on floor boards: x 15% - 85%, y 65% - 85%
-    this.x = Math.random() * 70 + 15;
-    this.y = Math.random() * 20 + 68;
+    this.bounds = options.bounds || { minX: 15, maxX: 85, minY: 68, maxY: 88 };
+    this.minDistance = options.minDistance || 9;
+    this.moveDurationRange = options.moveDurationRange || [7, 11];
+    this.pauseRange = options.pauseRange || [5000, 9500];
+    this.walkChance = options.walkChance ?? 0.32;
+    this.collisionInterval = options.collisionInterval || 1600;
+    this.collisionCooldown = options.collisionCooldown || 2400;
+    this.collisionThreshold = options.collisionThreshold || this.minDistance * 0.92;
+    this.collisionNudge = options.collisionNudge || { x: 0.25, y: 0.18 };
+    this.collisionTransition = options.collisionTransition || "left 6s ease-out, top 6s ease-out";
+    this.sleepEnabled = options.sleepEnabled !== false;
+    this.size = options.size || 82;
+    this.element.style.width = `${this.size}px`;
+    this.element.style.height = `${this.size}px`;
+
+    if (!this.container._roamingPets) this.container._roamingPets = [];
+    this.container._roamingPets.push(this);
+
+    const start = options.initialPosition || this.findOpenPosition();
+    this.x = start.x;
+    this.y = start.y;
     this.element.style.left = `${this.x}%`;
     this.element.style.top = `${this.y}%`;
 
     this.timer = null;
+    this.collisionTimer = null;
+    this.lastBumpAt = 0;
     this.particleTimer = null;
     this.state = "idle"; // idle, walking, sleeping
     this.pauseAI = false; // Flag to temporarily disable AI wander (e.g. mouse chase)
     
     // Kick off AI cycle
     this.aiLoop();
+    this.startCollisionGuard();
+  }
+
+  randomPosition() {
+    return {
+      x: Math.random() * (this.bounds.maxX - this.bounds.minX) + this.bounds.minX,
+      y: Math.random() * (this.bounds.maxY - this.bounds.minY) + this.bounds.minY
+    };
+  }
+
+  distanceTo(other, position = { x: this.x, y: this.y }) {
+    return Math.hypot(position.x - other.x, position.y - other.y);
+  }
+
+  findOpenPosition() {
+    const pets = (this.container._roamingPets || []).filter(pet => pet !== this);
+    let best = this.randomPosition();
+    let bestDistance = -1;
+
+    for (let attempt = 0; attempt < 42; attempt += 1) {
+      const candidate = this.randomPosition();
+      const nearest = pets.reduce((min, pet) => Math.min(min, this.distanceTo(pet, candidate)), Infinity);
+      if (nearest >= this.minDistance) return candidate;
+      if (nearest > bestDistance) {
+        best = candidate;
+        bestDistance = nearest;
+      }
+    }
+
+    return best;
   }
 
   aiLoop() {
-    const nextDuration = Math.random() * 4000 + 4000; // 4s - 8s state duration
+    const nextDuration = Math.random() * (this.pauseRange[1] - this.pauseRange[0]) + this.pauseRange[0];
     this.timer = setTimeout(() => {
       if (!this.pauseAI) {
         this.transitionNextState();
@@ -171,24 +221,25 @@ class RoamingPet {
   transitionNextState() {
     const rand = Math.random();
     
-    if (rand < 0.45) {
+    if (rand < this.walkChance) {
       // Walking State
       this.state = "walking";
       this.element.className = "roaming-pet";
       
-      const targetX = Math.random() * 70 + 15;
-      const targetY = Math.random() * 18 + 68;
+      const target = this.findOpenPosition();
+      const duration = Math.random() * (this.moveDurationRange[1] - this.moveDurationRange[0]) + this.moveDurationRange[0];
+      this.element.style.transition = `left ${duration}s cubic-bezier(0.33, 1, 0.68, 1), top ${duration}s cubic-bezier(0.33, 1, 0.68, 1)`;
       
       // Flip texture based on direction
       const img = this.element.querySelector("img");
-      if (targetX < this.x) {
+      if (target.x < this.x) {
         img.style.transform = "scaleX(-1)"; // Left
       } else {
         img.style.transform = "scaleX(1)"; // Right
       }
       
-      this.x = targetX;
-      this.y = targetY;
+      this.x = target.x;
+      this.y = target.y;
       this.element.style.left = `${this.x}%`;
       this.element.style.top = `${this.y}%`;
       
@@ -200,7 +251,7 @@ class RoamingPet {
     } else {
       // Sleeping State
       // If it's the 1F Lobby cat (lobbyRoom), force it to idle and prevent sleeping/zzz particles
-      if (this.container.id === "lobbyRoom") {
+      if (!this.sleepEnabled || this.container.id === "lobbyRoom") {
         this.state = "idle";
         this.element.className = "roaming-pet idle";
         return;
@@ -209,6 +260,36 @@ class RoamingPet {
       this.element.className = "roaming-pet sleeping";
       this.startSleepParticles();
     }
+  }
+
+  startCollisionGuard() {
+    this.collisionTimer = setInterval(() => {
+      if (this.pauseAI) return;
+
+      const neighbor = (this.container._roamingPets || [])
+        .filter(pet => pet !== this)
+        .find(pet => this.distanceTo(pet) < this.collisionThreshold);
+
+      if (!neighbor) return;
+
+      const now = Date.now();
+      if (now - this.lastBumpAt > this.collisionCooldown) {
+        this.lastBumpAt = now;
+        this.element.classList.remove("bumping");
+        void this.element.offsetWidth;
+        this.element.classList.add("bumping");
+        setTimeout(() => this.element.classList.remove("bumping"), 720);
+      }
+
+      const awayX = this.x - neighbor.x || (Math.random() > 0.5 ? 1 : -1);
+      const awayY = this.y - neighbor.y || (Math.random() > 0.5 ? 1 : -1);
+      const length = Math.hypot(awayX, awayY) || 1;
+      this.x = Math.min(this.bounds.maxX, Math.max(this.bounds.minX, this.x + (awayX / length) * this.minDistance * this.collisionNudge.x));
+      this.y = Math.min(this.bounds.maxY, Math.max(this.bounds.minY, this.y + (awayY / length) * this.minDistance * this.collisionNudge.y));
+      this.element.style.transition = this.collisionTransition;
+      this.element.style.left = `${this.x}%`;
+      this.element.style.top = `${this.y}%`;
+    }, this.collisionInterval);
   }
 
   startSleepParticles() {
@@ -235,7 +316,11 @@ class RoamingPet {
 
   destroy() {
     clearTimeout(this.timer);
+    clearInterval(this.collisionTimer);
     if (this.particleTimer) clearInterval(this.particleTimer);
+    if (this.container._roamingPets) {
+      this.container._roamingPets = this.container._roamingPets.filter(pet => pet !== this);
+    }
     this.element.remove();
   }
 }
@@ -266,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const simulatorActionBtn = document.getElementById("simulatorActionBtn");
   const simulatorHeaderStatus = document.getElementById("simulatorHeaderStatus");
   const petOverlay = document.getElementById("petOverlay");
+  const petNameBadge = document.getElementById("petNameBadge");
   const whitelistDemoPet = document.getElementById("whitelistDemoPet");
   const rewardDemoPet = document.getElementById("rewardDemoPet");
   const demoTriggers = document.querySelectorAll(".demo-trigger");
@@ -280,6 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let isFocusing = false;
   let focusElapsedSeconds = 0;
   let demoResetTimer = null;
+  let petSummonTimer = null;
 
   // --- Initialize Roaming Pets ---
   const roamingPetsInstances = [];
@@ -289,17 +376,49 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1F Lobby: Spawn 1 orange tabby cat wandering around
     const lobbyRoom = document.getElementById("lobbyRoom");
     if (lobbyRoom) {
-      lobbyCatInstance = new RoamingPet(lobbyRoom, "orange_tabby", "經典橘喵");
+      lobbyCatInstance = new RoamingPet(lobbyRoom, "orange_tabby", "經典橘喵", {
+        bounds: { minX: 15, maxX: 85, minY: 68, maxY: 88 },
+        moveDurationRange: [8, 12],
+        pauseRange: [6500, 11000],
+        walkChance: 0.26,
+        minDistance: 10
+      });
       roamingPetsInstances.push(lobbyCatInstance);
     }
     
-    // 3F Companions Room: Spawn 4 pets (Shiba, Fox, Bear, Koala) roaming around the tatami floor
+    // 3F Companions Room: Spawn every companion on the floor with slow wandering and collision avoidance.
     const companionsRoom = document.getElementById("companionsRoom");
     if (companionsRoom) {
-      roamingPetsInstances.push(new RoamingPet(companionsRoom, "shiba", "溫馨柴柴"));
-      roamingPetsInstances.push(new RoamingPet(companionsRoom, "fox", "俏皮小狐狸"));
-      roamingPetsInstances.push(new RoamingPet(companionsRoom, "bear", "頑皮小棕熊"));
-      roamingPetsInstances.push(new RoamingPet(companionsRoom, "koala", "呆萌無尾熊"));
+      const companionStartX = [
+        [11, 34, 58, 83],
+        [20, 44, 68, 90],
+        [10, 32, 56, 80],
+        [23, 47, 71, 89]
+      ];
+      const companionStartY = [65, 73, 82, 90];
+
+      companionsData.forEach((pet, index) => {
+        const col = index % 4;
+        const row = Math.floor(index / 4);
+        roamingPetsInstances.push(new RoamingPet(companionsRoom, pet.id, pet.name, {
+          bounds: { minX: 9, maxX: 91, minY: 64, maxY: 91 },
+          initialPosition: {
+            x: companionStartX[row][col],
+            y: companionStartY[row]
+          },
+          moveDurationRange: [46, 68],
+          pauseRange: [22000, 36000],
+          walkChance: 0.18,
+          minDistance: 7.2,
+          collisionThreshold: 6.3,
+          collisionInterval: 3000,
+          collisionCooldown: 5800,
+          collisionNudge: { x: 0.08, y: 0.05 },
+          collisionTransition: "left 10s ease-out, top 10s ease-out",
+          size: 52,
+          sleepEnabled: false
+        }));
+      });
     }
   }
 
@@ -447,6 +566,9 @@ document.addEventListener("DOMContentLoaded", () => {
       card.addEventListener("click", () => {
         petOverlay.src = `assets/avatars/${pet.id}.png`;
         petOverlay.alt = pet.name;
+        if (petNameBadge) {
+          petNameBadge.textContent = pet.name;
+        }
         if (whitelistDemoPet) {
           whitelistDemoPet.src = petOverlay.src;
           whitelistDemoPet.alt = pet.name;
@@ -456,16 +578,21 @@ document.addEventListener("DOMContentLoaded", () => {
           rewardDemoPet.alt = pet.name;
         }
         
-        // Summon flash feedback in Room Simulator
-        simulatorRoom.style.animation = "none";
-        void simulatorRoom.offsetWidth;
-        simulatorRoom.style.animation = "summon-flash 0.5s ease-out";
-        
         // Scroll to 2F Focus room automatically to preview pet
         const focusFloor = document.getElementById("floor-2");
         if (focusFloor) {
           focusFloor.scrollIntoView({ behavior: "smooth" });
         }
+
+        // Play the visible arrival after the room is in view. Keep the room lighting stable.
+        clearTimeout(petSummonTimer);
+        simulatorRoom.classList.remove("pet-summoning");
+        petSummonTimer = setTimeout(() => {
+          simulatorRoom.classList.remove("pet-summoning");
+          void simulatorRoom.offsetWidth;
+          simulatorRoom.classList.add("pet-summoning");
+          setTimeout(() => simulatorRoom.classList.remove("pet-summoning"), 1550);
+        }, 360);
       });
       
       companionsGrid.appendChild(card);
@@ -857,14 +984,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const floor1 = document.getElementById("floor-1");
   const lobbyRoom = document.getElementById("lobbyRoom");
   if (floor1 && lobbyRoom) {
+    let lastLobbyChaseAt = 0;
+
     floor1.addEventListener("mousemove", (e) => {
       if (!lobbyCatInstance) return;
 
-      // When the mouse starts chasing, apply elastic springy transition once at a slower speed (2.8s duration)
-      // This solves style-engine disruptions that cause instantaneous jumps/teleportation
+      const now = Date.now();
+      if (now - lastLobbyChaseAt < 240) return;
+      lastLobbyChaseAt = now;
+
+      // Apply a deliberately slow, non-elastic chase so the lobby companion drifts instead of snapping.
       if (!lobbyCatInstance.pauseAI) {
         lobbyCatInstance.pauseAI = true;
-        lobbyCatInstance.element.style.transition = "left 2.8s cubic-bezier(0.175, 0.885, 0.32, 1.15), top 2.8s cubic-bezier(0.175, 0.885, 0.32, 1.15)";
+        lobbyCatInstance.element.style.transition = "left 5.8s cubic-bezier(0.22, 1, 0.36, 1), top 5.8s cubic-bezier(0.22, 1, 0.36, 1)";
         
         // Immediately cancel any active sleep states or zzz particles for Lobby cat when chase begins
         if (lobbyCatInstance.state === "sleeping") {
@@ -882,7 +1014,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const pctY = ((e.clientY - rect.top) / rect.height) * 100;
 
       // Keep horizontal position clamped to standard floor walking limits
-      const targetX = Math.max(12, Math.min(88, pctX));
+      const clampedX = Math.max(12, Math.min(88, pctX));
+      const targetX = lobbyCatInstance.x + (clampedX - lobbyCatInstance.x) * 0.42;
 
       // Flip texture based on direction relative to current position
       const catImg = lobbyCatInstance.element.querySelector("img");
@@ -899,11 +1032,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isWall) {
         // Cat jumps along the boundary, cannot move onto the wall
         lobbyCatInstance.element.classList.add("jumping");
-        targetY = 68;
+        targetY = lobbyCatInstance.y + (68 - lobbyCatInstance.y) * 0.32;
       } else {
         // Cat normal tracking on the floor
         lobbyCatInstance.element.classList.remove("jumping");
-        targetY = Math.max(68, Math.min(88, pctY));
+        const clampedY = Math.max(68, Math.min(88, pctY));
+        targetY = lobbyCatInstance.y + (clampedY - lobbyCatInstance.y) * 0.36;
       }
 
       // Save coordinate values in class instance for texture flip reference
