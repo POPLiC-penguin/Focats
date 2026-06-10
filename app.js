@@ -928,27 +928,9 @@ function initFocatsWebsite() {
   betaLinks.forEach(link => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      openBetaModal();
+      window.open("https://testflight.apple.com/join/RtDKVt9D", "_blank");
     });
   });
-
-  function openBetaModal() {
-    modalTitle.textContent = "Focats Beta 測試招募";
-    modalBody.innerHTML = `
-      <div style="text-align: center; padding: 1rem 0;">
-        <img src="assets/avatars/orange_tabby.png" style="width: 72px; height: 72px; image-rendering: pixelated; margin-bottom: 1.5rem;" alt="Focats" />
-        <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem;">TestFlight 封閉測試即將開啟！</p>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
-          我們正在積極準備 Focats 的 macOS 測試版本。如果您想搶先體驗溫馨的選單列專注小夥伴，並協助我們提供寶貴的意見，歡迎透過電子郵件聯絡我們加入 TestFlight 測試名單：
-        </p>
-        <a href="mailto:support@focats.app" style="display: inline-block; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; padding: 0.75rem 2rem; border-radius: 12px; font-weight: 600; box-shadow: 0 4px 12px rgba(255,142,37,0.2); transition: all 0.2s;">
-          ✉ 聯絡開發者申請 (support@focats.app)
-        </a>
-      </div>
-    `;
-    legalModal.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
 
   modalClose.addEventListener("click", closeModal);
   legalModal.addEventListener("click", (e) => {
