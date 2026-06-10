@@ -124,6 +124,14 @@ header {
   animation: logo-bounce 2s infinite ease-in-out;
 }
 
+.logo-container img.header-cat-img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin-top: 4px;
+  object-fit: contain;
+}
+
 .logo-container img.header-logo-img {
   width: auto;
   height: 28px;
@@ -3446,8 +3454,37 @@ footer {
     font-size: 2.75rem;
   }
   
+  #floor-3.floor-section {
+    height: 100svh;
+    height: 100dvh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  #floor-3 .floor-content {
+    height: 100%;
+    min-height: 0;
+    align-items: stretch;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .companions-floor-content {
+    align-items: stretch;
+  }
+
   .companions-panel {
+    height: 100%;
     max-height: none;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .companions-scroll-container {
+    min-height: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .support-panel {
@@ -3493,6 +3530,10 @@ footer {
   
   .filter-tags-premium {
     justify-content: center;
+  }
+
+  .companions-grid-layout {
+    padding-bottom: 7rem;
   }
 }
 
