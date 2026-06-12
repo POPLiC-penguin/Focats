@@ -1,5 +1,5 @@
 /* ==========================================
-   Focats Website Redesign: Elevator Tower Style
+   Zroom Website Redesign: Elevator Tower Style
    ========================================== */
 
 /* 1. Imports & Fonts */
@@ -706,11 +706,21 @@ header {
   margin-bottom: 0.5rem;
 }
 
+.app-tagline {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
 .app-subtitle {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 1.25rem;
+  color: var(--text-muted);
 }
 
 .app-intro {
@@ -3453,6 +3463,14 @@ footer {
   .app-title {
     font-size: 2.75rem;
   }
+
+  .app-tagline {
+    font-size: 1.32rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.92rem;
+  }
   
   #floor-3.floor-section {
     height: 100svh;
@@ -3538,7 +3556,7 @@ footer {
 }
 
 /* ==========================================
-   Focats Custom Hand Cursor & Sparkle Click
+   Zroom Custom Hand Cursor & Sparkle Click
    ========================================== */
 @media (pointer: fine) {
   html, body, a, button, input, select, textarea, .elevator-btn, .companion-card, .scroll-prompt {

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Focats - 您的 macOS 選單列專注陪伴小夥伴</title>
+  <title>Zroom - 您的 macOS 選單列專注陪伴小夥伴</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Focats 是一款 macOS 選單列與完整視窗雙型態的專注陪伴 App。在精美的像素房間中設定番茄鐘、與可愛像素小夥伴共同建立高效工作與健康休息節奏。">
-  <meta name="keywords" content="Focats, macOS, 專注App, 番茄鐘, 像素風, 寵物養成, 生產力工具, 選單列, App Store, 白名單">
-  <meta name="author" content="Focats Developer">
+  <meta name="description" content="Zroom 是一款 macOS 選單列與完整視窗雙型態的專注陪伴 App。在精美的像素房間中設定番茄鐘、與可愛像素小夥伴共同建立高效工作與健康休息節奏。">
+  <meta name="keywords" content="Zroom, macOS, 專注App, 番茄鐘, 像素風, 寵物養成, 生產力工具, 選單列, App Store, 白名單">
+  <meta name="author" content="Zroom Developer">
   
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Focats - 您的 macOS 選單列專注陪伴小夥伴">
+  <meta property="og:title" content="Zroom - 您的 macOS 選單列專注陪伴小夥伴">
   <meta property="og:description" content="番茄鐘工作法與像素房間佈置的完美結合！解鎖具備獨特技能的寵物，陪伴您每日的高效工作。">
   <meta property="og:image" content="website/assets/screenshots/lobby_full.png">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css?v=20260610-header-cat-tweak">
+  <link rel="stylesheet" href="style.css?v=20260612-zroom-tagline">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/app-icon.png">
@@ -28,11 +28,11 @@
   <header>
     <button class="logo-container home-logo-btn" id="homeLogoBtn" type="button" aria-label="回到首頁">
       <img src="assets/avatars/orange_tabby.png" alt="" class="header-cat-img" aria-hidden="true">
-      <img src="assets/focats_logo_orange.png" alt="Focats Logo" class="header-logo-img">
+      <img src="assets/zroom_logo_header.png" alt="Zroom Logo" class="header-logo-img">
     </button>
   </header>
 
-  <!-- Elevator Fixed Sidebar (Styled like the Focats sidebar) -->
+  <!-- Elevator Fixed Sidebar (Styled like the Zroom sidebar) -->
   <div class="elevator-sidebar" id="elevatorSidebar">
     <div class="elevator-indicator">
       <span class="indicator-arrow" id="elevatorArrow">▲</span>
@@ -47,12 +47,12 @@
     <div class="elevator-cable"></div>
   </div>
 
-  <a href="#download" class="floating-download-cta" id="floatingDownloadCta" aria-label="下載 Focats">
+  <a href="#download" class="floating-download-cta" id="floatingDownloadCta" aria-label="下載 Zroom">
     <span class="floating-download-icon">
       <img src="assets/app-icon.png" alt="">
     </span>
     <span class="floating-download-copy">
-      <span>下載 Focats</span>
+      <span>下載 Zroom</span>
       <strong>Mac App Store</strong>
     </span>
   </a>
@@ -75,11 +75,12 @@
       <div class="floor-content hero-content">
         <div class="app-branding">
           <div class="app-icon-wrapper">
-            <img src="assets/app-icon.png" class="hero-app-icon" alt="Focats App Icon">
+            <img src="assets/app-icon.png" class="hero-app-icon" alt="Zroom App Icon">
           </div>
           <h1 class="app-title">
-            <img src="assets/focats_logo_orange.png" class="hero-logo-img" alt="Focats">
+            <img src="assets/zroom_logo_full.png" class="hero-logo-img" alt="Zroom">
           </h1>
+          <p class="app-tagline">築時：動物專注大樓</p>
           <p class="app-subtitle">您的 macOS 選單列專注陪伴小夥伴</p>
           <p class="app-intro">在桌面上建構專注樓層、配置家具，與可愛且具備獨特技能的像素夥伴共同培養高效的專注與休息節奏。</p>
         </div>
@@ -97,7 +98,7 @@
           <button class="btn btn-glass-secondary beta-trigger">加入 Beta 測試</button>
         </div>
         
-        <div class="scroll-prompt" onclick="window.focatsScrollToFloor ? window.focatsScrollToFloor('floor-2') : document.getElementById('floor-2').scrollIntoView({behavior:'smooth'})">
+        <div class="scroll-prompt" onclick="window.zroomScrollToFloor ? window.zroomScrollToFloor('floor-2') : document.getElementById('floor-2').scrollIntoView({behavior:'smooth'})">
           <span class="scroll-prompt-kicker">Next stop</span>
           <span class="scroll-prompt-main">搭乘電梯瞧瞧</span>
           <span class="scroll-arrow">▼</span>
@@ -211,7 +212,7 @@
                   <div class="distract-app">Game</div>
                   <img src="assets/avatars/orange_tabby.png" class="whitelist-pet" id="whitelistDemoPet" alt="">
                   <div class="whitelist-alert">
-                    <strong>Focats</strong>
+                    <strong>Zroom</strong>
                     <span>回到專注</span>
                   </div>
                   <div class="surprise-mark">!</div>
@@ -334,15 +335,15 @@
           <div class="support-intro">
             <span class="support-kicker">Support Center</span>
             <h2>客服中心</h2>
-            <p>遇到使用問題、購買疑問，或想回報 Focats 的體驗建議，都可以從這裡開始。</p>
+            <p>遇到使用問題、購買疑問，或想回報 Zroom 的體驗建議，都可以從這裡開始。</p>
           </div>
 
           <div class="support-grid">
             <article class="support-card contact-card">
               <span class="support-card-icon">✉</span>
               <h3>聯絡我們</h3>
-              <p>請附上 macOS 版本、Focats 版本，以及問題畫面，會更快協助排查。</p>
-              <a href="mailto:support@focats.app">support@focats.app</a>
+              <p>請附上 macOS 版本、Zroom 版本，以及問題畫面，會更快協助排查。</p>
+              <a href="mailto:support@zroom.app">support@zroom.app</a>
             </article>
 
             <article class="support-card">
@@ -350,7 +351,7 @@
               <div class="faq-list">
                 <details open>
                   <summary>如何開啟白名單專注？</summary>
-                  <p>在 App 內設定白名單 App，開始專注後 Focats 會協助你留在允許的工作環境中。</p>
+                  <p>在 App 內設定白名單 App，開始專注後 Zroom 會協助你留在允許的工作環境中。</p>
                 </details>
                 <details>
                   <summary>為什麼被動收益沒有增加？</summary>
@@ -358,7 +359,7 @@
                 </details>
                 <details>
                   <summary>購買或解鎖內容沒有出現怎麼辦？</summary>
-                  <p>請先確認 App Store 帳號與網路狀態，再重新開啟 Focats；仍有問題可來信協助處理。</p>
+                  <p>請先確認 App Store 帳號與網路狀態，再重新開啟 Zroom；仍有問題可來信協助處理。</p>
                 </details>
               </div>
             </article>
@@ -373,12 +374,12 @@
   <footer>
     <div class="footer-container">
       <div class="footer-logo">
-        <img src="assets/focats_logo_orange.png" alt="Focats Logo" class="footer-logo-img">
+        <img src="assets/zroom_logo_full.png" alt="Zroom Logo" class="footer-logo-img">
       </div>
-      <p class="footer-desc">&copy; 2026 Focats. 讓專注變得溫馨而有趣。</p>
+      <p class="footer-desc">&copy; 2026 Zroom. 讓專注變得溫馨而有趣。</p>
       <ul class="footer-links">
         <li><a href="#support-center">客服中心</a></li>
-        <li><a href="mailto:support@focats.app">聯絡我們</a></li>
+        <li><a href="mailto:support@zroom.app">聯絡我們</a></li>
         <li><a href="#" class="privacy-trigger">隱私權政策</a></li>
         <li><a href="#" class="terms-trigger">服務條款</a></li>
       </ul>

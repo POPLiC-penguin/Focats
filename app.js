@@ -1,5 +1,5 @@
 /* ==========================================
-   Focats Website Elevator Redesign Logical Script
+   Zroom Website Elevator Redesign Logical Script
    ========================================== */
 
 // 1. Companion Pets Database
@@ -326,7 +326,7 @@ class RoamingPet {
 }
 
 // 3. DOM Controllers
-function initFocatsWebsite() {
+function initZroomWebsite() {
   const companionsGrid = document.getElementById("companionsGrid");
   const searchInput = document.getElementById("searchInput");
   const filterTags = document.querySelectorAll(".filter-tag");
@@ -434,7 +434,7 @@ function initFocatsWebsite() {
     }
   }
 
-  window.focatsScrollToFloor = (targetId) => {
+  window.zroomScrollToFloor = (targetId) => {
     scrollToSection(document.getElementById(targetId), "smooth");
     setTimeout(updateElevatorState, 400);
     setTimeout(updateElevatorState, 900);
@@ -731,14 +731,14 @@ function initFocatsWebsite() {
 
   // --- Embedded Legal Content (Avoids CORS issues on file:// protocol) ---
   const privacyHtmlContent = `
-    <h1>Focats 隱私權政策</h1>
+    <h1>Zroom 隱私權政策</h1>
     <p class="muted">最後更新日期：2026 年 6 月 6 日</p>
     <p>
-      本隱私權政策說明 Focats（以下稱「本 App」）在你使用 macOS 專注、白名單、房間佈置、寵物養成、
+      本隱私權政策說明 Zroom（以下稱「本 App」）在你使用 macOS 專注、白名單、房間佈置、寵物養成、
       統計紀錄、iCloud 同步與 App 內購買功能時，如何處理與保護資料。
     </p>
     <h2>1. 我們處理的資料</h2>
-    <p>Focats 不需要你建立帳號。為了提供核心功能，本 App 可能在你的裝置上儲存或處理以下資料：</p>
+    <p>Zroom 不需要你建立帳號。為了提供核心功能，本 App 可能在你的裝置上儲存或處理以下資料：</p>
     <ul>
       <li>專注設定，例如白名單 App、專注時間、休息時間、寬限時間、提醒設定與操作偏好。</li>
       <li>專注紀錄，例如開始與結束時間、完成狀態、專注秒數、分心秒數、分心次數、品質分數與心得文字。</li>
@@ -748,15 +748,15 @@ function initFocatsWebsite() {
       <li>通知相關設定與本機提醒狀態。</li>
     </ul>
     <h2>2. 我們不收集的資料</h2>
-    <p>除非你主動透過電子郵件聯絡我們，Focats 不會要求或收集你的姓名、電子郵件、電話號碼、精確位置、聯絡人、相機、麥克風、照片、聊天內容或社群帳號。</p>
-    <p>Focats 目前沒有第三方廣告 SDK、第三方分析 SDK，也沒有 Google、Facebook、LINE 等第三方登入。</p>
+    <p>除非你主動透過電子郵件聯絡我們，Zroom 不會要求或收集你的姓名、電子郵件、電話號碼、精確位置、聯絡人、相機、麥克風、照片、聊天內容或社群帳號。</p>
+    <p>Zroom 目前沒有第三方廣告 SDK、第三方分析 SDK，也沒有 Google、Facebook、LINE 等第三方登入。</p>
     <h2>3. 資料如何儲存與同步</h2>
     <p>
-      Focats 主要將資料保存在你的 Mac 本機。若你在系統中啟用 iCloud，部分設定與進度資料可能會透過 Apple 的
+      Zroom 主要將資料保存在你的 Mac 本機。若你在系統中啟用 iCloud，部分設定與進度資料可能會透過 Apple 的
       iCloud Key-Value Storage 在你自己的 Apple ID 裝置間同步。
     </p>
     <p>
-      Focats 目前沒有自有後端伺服器，不會將你的專注紀錄、房間資料、寵物資料或心得文字上傳到開發者自行管理的資料庫。
+      Zroom 目前沒有自有後端伺服器，不會將你的專注紀錄、房間資料、寵物資料或心得文字上傳到開發者自行管理的資料庫。
       iCloud 同步由 Apple 提供與管理，受 Apple 的隱私權政策與 iCloud 服務條款約束。
     </p>
     <h2>4. 前景 App 名稱與白名單</h2>
@@ -766,11 +766,11 @@ function initFocatsWebsite() {
     </p>
     <h2>5. App 內購買與付款</h2>
     <p>
-      Focats 的數位商品與功能解鎖透過 Apple StoreKit / In-App Purchase 處理。付款流程、退款請求、交易紀錄與發票由 Apple 管理。
-      Focats 不會收集或保存你的信用卡號碼、銀行帳戶或其他付款卡資料。
+      Zroom 的數位商品與功能解鎖透過 Apple StoreKit / In-App Purchase 處理。付款流程、退款請求、交易紀錄與發票由 Apple 管理。
+      Zroom 不會收集或保存你的信用卡號碼、銀行帳戶或其他付款卡資料。
     </p>
     <h2>6. 第三方服務</h2>
-    <p>Focats 目前依賴以下 Apple 系統服務提供功能：</p>
+    <p>Zroom 目前依賴以下 Apple 系統服務提供功能：</p>
     <ul>
       <li>iCloud Key-Value Storage：用於在同一 Apple ID 的裝置間同步部分 App 進度。</li>
       <li>StoreKit / In-App Purchase：用於處理 App 內購買。</li>
@@ -781,18 +781,18 @@ function initFocatsWebsite() {
     </p>
     <h2>7. 資料分享</h2>
     <p>
-      我們不會出售你的個人資料。除 Apple 提供的 iCloud、StoreKit 與系統服務外，Focats 不會主動將你的 App 使用資料分享給第三方。
+      我們不會出售你的個人資料。除 Apple 提供的 iCloud、StoreKit 與系統服務外，Zroom 不會主動將你的 App 使用資料分享給第三方。
       若法律要求、主管機關要求或為保護使用者與服務安全所必要，可能依適用法律處理相關資料。
     </p>
     <h2>8. 資料保留、刪除與控制</h2>
     <p>
       本 App 的資料主要保存在你的裝置與你的 iCloud 帳號中。你可以透過 App 內設定、刪除 App、清除 App 資料、
       關閉 iCloud 同步，或在 macOS / iCloud 設定中管理相關資料。
-      如果你需要協助了解如何刪除 Focats 資料，可以透過本政策下方的聯絡方式與我們聯繫。
+      如果你需要協助了解如何刪除 Zroom 資料，可以透過本政策下方的聯絡方式與我們聯繫。
     </p>
     <h2>9. 兒童隱私</h2>
     <p>
-      Focats 並非專為兒童設計，也不會刻意向兒童收集個人資料。如果你認為本 App 意外保存了兒童的個人資料，請聯繫我們。
+      Zroom 並非專為兒童設計，也不會刻意向兒童收集個人資料。如果你認為本 App 意外保存了兒童的個人資料，請聯繫我們。
     </p>
     <h2>10. 隱私權政策更新</h2>
     <p>
@@ -802,15 +802,15 @@ function initFocatsWebsite() {
     <h2>11. 聯絡方式</h2>
     <p>
       如果你對本隱私權政策或資料處理方式有任何問題，請聯繫：
-      <a href="mailto:support@focats.app">support@focats.app</a>
+      <a href="mailto:support@zroom.app">support@zroom.app</a>
     </p>
   `;
 
   const termsHtmlContent = `
-    <h1>Focats 使用條款</h1>
+    <h1>Zroom 使用條款</h1>
     <p class="muted">最後更新日期：2026 年 6 月 6 日</p>
     <p>
-      歡迎使用 Focats（以下稱「本 App」）。本使用條款說明你使用本 App 時適用的基本規則。
+      歡迎使用 Zroom（以下稱「本 App」）。本使用條款說明你使用本 App 時適用的基本規則。
       使用或下載本 App，即表示你同意本使用條款以及 Apple Media Services Terms and Conditions 中適用於 App Store 的條款。
     </p>
     <h2>1. 接受條款</h2>
@@ -819,7 +819,7 @@ function initFocatsWebsite() {
     </p>
     <h2>2. App 服務內容</h2>
     <p>
-      Focats 是一款 macOS 專注與養成工具，提供專注計時、白名單判斷、房間佈置、寵物養成、統計紀錄、iCloud 同步與 App 內購買等功能。
+      Zroom 是一款 macOS 專注與養成工具，提供專注計時、白名單判斷、房間佈置、寵物養成、統計紀錄、iCloud 同步與 App 內購買等功能。
       本 App 主要用途為協助使用者管理專注習慣，不構成醫療、心理、財務、法律或其他專業建議。
     </p>
     <h2>3. 使用授權</h2>
@@ -837,12 +837,12 @@ function initFocatsWebsite() {
     </ul>
     <h2>5. 專注、白名單與通知</h2>
     <p>
-      Focats 可協助你在專注期間維持白名單 App 使用狀態，並傳送專注提醒或分心提醒。
+      Zroom 可協助你在專注期間維持白名單 App 使用狀態，並傳送專注提醒或分心提醒。
       你仍需自行判斷如何安排工作、休息與通知權限；本 App 不保證能防止所有分心或確保特定生產力成果。
     </p>
     <h2>6. App 內購買</h2>
     <p>
-      Focats 可能提供金幣、磁鐵、樓層解鎖、統計功能、心得紀錄或其他數位內容與功能作為 App 內購買。
+      Zroom 可能提供金幣、磁鐵、樓層解鎖、統計功能、心得紀錄或其他數位內容與功能作為 App 內購買。
       所有數位商品與功能解鎖均透過 Apple StoreKit / In-App Purchase 處理。
     </p>
     <ul>
@@ -875,7 +875,7 @@ function initFocatsWebsite() {
     <h2>11. 隱私權</h2>
     <p>
       我們如何處理資料請參考
-      <a href="#" class="privacy-trigger">Focats 隱私權政策</a>。
+      <a href="#" class="privacy-trigger">Zroom 隱私權政策</a>。
     </p>
     <h2>12. 條款更新</h2>
     <p>
@@ -885,7 +885,7 @@ function initFocatsWebsite() {
     <h2>13. 聯絡方式</h2>
     <p>
       如果你對本使用條款有任何問題，請聯繫：
-      <a href="mailto:support@focats.app">support@focats.app</a>
+      <a href="mailto:support@zroom.app">support@zroom.app</a>
     </p>
   `;
 
@@ -901,7 +901,7 @@ function initFocatsWebsite() {
     innerPrivacyTriggers.forEach(link => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        openModal("Focats 隱私權政策", privacyHtmlContent);
+        openModal("Zroom 隱私權政策", privacyHtmlContent);
       });
     });
   }
@@ -914,14 +914,14 @@ function initFocatsWebsite() {
   privacyLinks.forEach(link => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      openModal("Focats 隱私權政策", privacyHtmlContent);
+      openModal("Zroom 隱私權政策", privacyHtmlContent);
     });
   });
 
   termsLinks.forEach(link => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      openModal("Focats 服務條款", termsHtmlContent);
+      openModal("Zroom 服務條款", termsHtmlContent);
     });
   });
 
@@ -1065,7 +1065,7 @@ function initFocatsWebsite() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initFocatsWebsite, { once: true });
+  document.addEventListener("DOMContentLoaded", initZroomWebsite, { once: true });
 } else {
-  initFocatsWebsite();
+  initZroomWebsite();
 }
